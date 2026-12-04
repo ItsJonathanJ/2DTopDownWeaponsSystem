@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://ekg22wpfrep2" path="res://scripts/HUD.gd" id="1_k5de2"]
 [ext_resource type="Script" uid="uid://ceficjcx34oqw" path="res://scripts/MainMenu.gd" id="2_fls4u"]
+[ext_resource type="Script" uid="uid://cf8jfacygyvvi" path="res://scenes/hotbar.gd" id="3_7hsmw"]
+[ext_resource type="Script" uid="uid://bp630px16rse2" path="res://scenes/inventory_slot.gd" id="4_nysna"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_ny0iw"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_pwxud"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_0in0w"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1628653138]
 process_mode = 3
@@ -43,5 +51,56 @@ text = "Controls:
  Move    -  A S D 
 Slash Sword  - Space"
 horizontal_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=526989322 node_paths=PackedStringArray("slots")]
+custom_minimum_size = Vector2(40, 40)
+offset_left = 654.00006
+offset_top = 502.00003
+offset_right = 707.00006
+offset_bottom = 542.00006
+scale = Vector2(9.273988, 3.4702845)
+script = ExtResource("3_7hsmw")
+slots = [NodePath("SlotA"), NodePath("SlotB"), NodePath("SlotC")]
+
+[node name="SlotA" type="PanelContainer" parent="HBoxContainer" unique_id=879888161]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+script = ExtResource("4_nysna")
+
+[node name="IconRect" type="TextureRect" parent="HBoxContainer/SlotA" unique_id=770835692]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("ImageTexture_ny0iw")
+
+[node name="GlowBorder" type="Panel" parent="HBoxContainer/SlotA" unique_id=1034329789]
+layout_mode = 2
+
+[node name="SlotB" type="PanelContainer" parent="HBoxContainer" unique_id=472598565]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+script = ExtResource("4_nysna")
+slot_number = 2
+
+[node name="IconRect" type="TextureRect" parent="HBoxContainer/SlotB" unique_id=2028067057]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("ImageTexture_pwxud")
+
+[node name="GlowBorder" type="Panel" parent="HBoxContainer/SlotB" unique_id=618890715]
+layout_mode = 2
+
+[node name="SlotC" type="PanelContainer" parent="HBoxContainer" unique_id=1732229320]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+script = ExtResource("4_nysna")
+slot_number = 3
+
+[node name="IconRect" type="TextureRect" parent="HBoxContainer/SlotC" unique_id=139496202]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("ImageTexture_0in0w")
+
+[node name="GlowBorder" type="Panel" parent="HBoxContainer/SlotC" unique_id=747759546]
+layout_mode = 2
 
 [connection signal="pressed" from="GameOverPanel/RestartButton" to="." method="_on_restart_button_pressed"]
