@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cque6otfbkvse"]
+
+[ext_resource type="Script" uid="uid://5r5sbx226rfe" path="res://scripts/arrow.gd" id="1_umosx"]
+[ext_resource type="Texture2D" uid="uid://751hq4xnx6t0" path="res://assets/weapon_spritesheet_01.png" id="2_23jat"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8ifc"]
+atlas = ExtResource("2_23jat")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_djvso"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8ifc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
+size = Vector2(50.90882, 9.235573)
+
+[node name="Arrow" type="Area2D" unique_id=1635176305]
+collision_mask = 2
+script = ExtResource("1_umosx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1518022113]
+position = Vector2(-10.514962, -4.491905)
+scale = Vector2(0.64039123, 0.757939)
+sprite_frames = SubResource("SpriteFrames_djvso")
+offset = Vector2(25.765503, 2.6387348)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=765045505]
+position = Vector2(6.9850388, 0.008093357)
+scale = Vector2(0.7660755, 0.757939)
+shape = SubResource("RectangleShape2D_tuyoq")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=423735346]
+position = Vector2(-2.5149612, 2.5080948)
+gizmo_extents = 0.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

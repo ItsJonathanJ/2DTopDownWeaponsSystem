@@ -2,14 +2,11 @@
 
 [ext_resource type="Script" uid="uid://ekg22wpfrep2" path="res://scripts/HUD.gd" id="1_k5de2"]
 [ext_resource type="Script" uid="uid://ceficjcx34oqw" path="res://scripts/MainMenu.gd" id="2_fls4u"]
-[ext_resource type="Script" uid="uid://cf8jfacygyvvi" path="res://scenes/hotbar.gd" id="3_7hsmw"]
-[ext_resource type="Script" uid="uid://bp630px16rse2" path="res://scenes/inventory_slot.gd" id="4_nysna"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_ny0iw"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_pwxud"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_0in0w"]
+[ext_resource type="Script" uid="uid://cf8jfacygyvvi" path="res://scripts/hotbar.gd" id="3_7hsmw"]
+[ext_resource type="Script" uid="uid://bp630px16rse2" path="res://scripts/inventory_slot.gd" id="4_nysna"]
+[ext_resource type="Texture2D" uid="uid://dl27dpcv7tsm0" path="res://assets/sword.png" id="5_k4w17"]
+[ext_resource type="Texture2D" uid="uid://c7bwxc0lyim04" path="res://assets/longsword.png" id="6_twldb"]
+[ext_resource type="Texture2D" uid="uid://yfv02dnugt86" path="res://assets/bow.png" id="7_8cuoo"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1628653138]
 process_mode = 3
@@ -49,7 +46,8 @@ scale = Vector2(1.0562636, 1.167066)
 text = "Controls:
                  W    
  Move    -  A S D 
-Slash Sword  - Space"
+Attack - Space
+Switch Weapon - 1,2,3"
 horizontal_alignment = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=526989322 node_paths=PackedStringArray("slots")]
@@ -66,11 +64,13 @@ slots = [NodePath("SlotA"), NodePath("SlotB"), NodePath("SlotC")]
 custom_minimum_size = Vector2(15, 0)
 layout_mode = 2
 script = ExtResource("4_nysna")
+weapon_damage = 15
 
 [node name="IconRect" type="TextureRect" parent="HBoxContainer/SlotA" unique_id=770835692]
 layout_mode = 2
 mouse_filter = 2
-texture = SubResource("ImageTexture_ny0iw")
+texture = ExtResource("5_k4w17")
+expand_mode = 1
 
 [node name="GlowBorder" type="Panel" parent="HBoxContainer/SlotA" unique_id=1034329789]
 layout_mode = 2
@@ -80,11 +80,14 @@ custom_minimum_size = Vector2(15, 0)
 layout_mode = 2
 script = ExtResource("4_nysna")
 slot_number = 2
+weapon_animation = "longsword"
+weapon_damage = 20
 
 [node name="IconRect" type="TextureRect" parent="HBoxContainer/SlotB" unique_id=2028067057]
 layout_mode = 2
 mouse_filter = 2
-texture = SubResource("ImageTexture_pwxud")
+texture = ExtResource("6_twldb")
+expand_mode = 1
 
 [node name="GlowBorder" type="Panel" parent="HBoxContainer/SlotB" unique_id=618890715]
 layout_mode = 2
@@ -94,11 +97,14 @@ custom_minimum_size = Vector2(15, 0)
 layout_mode = 2
 script = ExtResource("4_nysna")
 slot_number = 3
+weapon_animation = "bow"
+weapon_damage = 25
 
 [node name="IconRect" type="TextureRect" parent="HBoxContainer/SlotC" unique_id=139496202]
 layout_mode = 2
 mouse_filter = 2
-texture = SubResource("ImageTexture_0in0w")
+texture = ExtResource("7_8cuoo")
+expand_mode = 1
 
 [node name="GlowBorder" type="Panel" parent="HBoxContainer/SlotC" unique_id=747759546]
 layout_mode = 2

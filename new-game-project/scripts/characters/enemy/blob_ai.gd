@@ -3,6 +3,9 @@ extends CharacterBody2D
 enum State { IDLE, PATROL, CHASE, ATTACK }
 var current_state: State = State.PATROL
 signal health_changed(current_health, max_health)
+var is_dead: bool = false
+var attack_tween: Tween
+var lunge_tween: Tween
 
 var last_direction = "s"
 
@@ -152,6 +155,8 @@ func process_attack_state(delta: float) -> void:
 	# Stay locked in place during attack script animations
 	velocity = Vector2.ZERO
 func execute_blob_attack() -> void:
+	if is_dead or (attack_tween != null and attack_tween.is_running()):
+		return
 	if not target_player:
 		enter_state(State.IDLE)
 		return
@@ -163,7 +168,7 @@ func execute_blob_attack() -> void:
 	var attack_dir = global_position.direction_to(target_player.global_position).normalized()
 	update_direction(attack_dir)
 	# Juice up the attack visual using a clean, sequence code-tween
-	var attack_tween = create_tween()
+	attack_tween = create_tween()
 	
 	# Wind-up squash (compression backwards)
 	attack_tween.tween_property(sprite, "scale", Vector2(1.4,0.6) * blob_size, 0.15)
@@ -173,7 +178,7 @@ func execute_blob_attack() -> void:
 		hitbox.get_node("CollisionShape2D").set_deferred("disabled", false)
 	
 		# Briefly slide toward player manually during lunge
-		var lunge_tween = create_tween()
+		lunge_tween = create_tween()
 		lunge_tween.tween_property(self, "global_position",
 		global_position + (attack_dir * 60.0), 0.1))
 	attack_tween.tween_property(sprite, "scale", Vector2(0.6, 1.4) * blob_size, 0.1)
@@ -210,31 +215,43 @@ func _on_player_exited(body: Node2D) -> void:
 			
 func _on_damage_recieved(hitboxx: Hitbox) -> void:
 	# Take damage from the enemy
+	if is_dead:
+		return
 	take_damage(hitboxx.damage)
 
 func take_damage(amount: int) -> void:
-	current_health = clampi(
-		current_health - amount,
-		0,
-		max_health
-	)
-	print(current_health)
+	if is_dead:
+		return
 
-	# Update health bar
+	current_health = clampi(current_health - amount, 0, max_health)
 	health_changed.emit(current_health, max_health)
 
-	#Hit animation
+	if current_health == 0:
+		die()
+		return
+
 	sprite.play("hurt_" + last_direction)
 	await sprite.animation_finished
-	sprite.play("idle_" + last_direction)
 
-	# Death Logic
-	if current_health <= 0:
-		die()
+	if not is_dead:
+		sprite.play("idle_" + last_direction)
 		
 func die() -> void:
-	# Safely vanish the monster scene tree instance cleanly between engine steps
-	sprite.stop()
+	if is_dead:
+		return
+
+	is_dead = true
+	velocity = Vector2.ZERO
+	patrol_timer.stop()
+	attack_timer.stop()
+
+	if attack_tween != null:
+		attack_tween.kill()
+	if lunge_tween != null:
+		lunge_tween.kill()
+
+	hitbox.get_node("CollisionShape2D").set_deferred("disabled", true)
+
 	sprite.play("death_" + last_direction)
 	await sprite.animation_finished
 	queue_free()

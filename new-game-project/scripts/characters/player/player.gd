@@ -5,13 +5,16 @@ signal health_changed(current_health, max_health)
 @export var speed = 200
 @export var iframe_duration: float = 0.6
 @export var max_health: int = 100
+@export var Bullet : PackedScene
+@export var ranged_attack = false;
 
 # Knockback settings
 @export var knockback_friction: float = 10.0
 
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var hurtbox: Hurtbox = $PlayerHurtbox
-@onready var weapon: Sprite2D = $WeaponSprite
+@onready var weapon: Weapons = $WeaponSprite
+@onready var hotbar: Hotbar = $"../HUD/HBoxContainer"
 
 var last_direction = "s"
 var is_action_playing = false
@@ -30,10 +33,11 @@ func _ready() -> void:
 
 	if health_changed.get_connections().size() > 0:
 		health_changed.emit(current_health, max_health)
+	
 
 	# Connect the hurtbox damage signal
 	hurtbox.damage_recieved.connect(_on_damage_received)
-
+	hotbar.weapon_selected.connect(_on_hotbar_weapon_selected)
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
@@ -110,20 +114,23 @@ func _unhandled_input(event):
 	if is_dead:
 		return
 
-	#if event.is_action_pressed("attack"):
-		#$WeaponSprite.attacking.emit(true)
-		#play_action_animation("attack")
-		#await $AnimatedSprite2D.animation_finished
-		#$WeaponSprite.attacking.emit(false)
-	
+	if event.is_action_pressed("attack"):
+		if weapon.is_playing():
+			return
+
+		weapon.frame = 0
+		weapon.play()
+
+		if ranged_attack:
+			shoot()
+		else:
+			weapon.attacking.emit(true)
 	elif event.is_action_pressed("test_hit"):
 		play_action_animation("hit")
 		take_damage(25)
 
 	elif event.is_action_pressed("test_die"):
 		die()
-	
-
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if not is_dead:
@@ -147,7 +154,6 @@ func _on_damage_received(hitbox: Hitbox) -> void:
 			hitbox.global_position,
 			hitbox.knockback_force
 		)
-
 
 func take_damage(amount: int) -> void:
 	if is_dead:
@@ -176,7 +182,6 @@ func take_damage(amount: int) -> void:
 	if current_health <= 0:
 		die()
 
-
 func apply_knockback(source_position: Vector2, force: float) -> void:
 	var knockback_direction = (
 		global_position - source_position
@@ -188,7 +193,6 @@ func apply_knockback(source_position: Vector2, force: float) -> void:
 
 	knockback_velocity = knockback_direction * force
 	is_in_knockback = true
-
 
 func flash_sprite() -> void:
 	# Stop an existing flash animation
@@ -261,3 +265,20 @@ func die() -> void:
 	await animated_sprite.animation_finished
 
 	get_tree().reload_current_scene()
+
+
+func shoot():
+	var spawn_point = $WeaponSprite/WeaponHitbox/SpawnPoint 
+	var arrow := preload("res://scenes/arrow.tscn").instantiate() as Hitbox
+	arrow.damage = weapon.damage
+	get_tree().root.add_child(arrow)
+	arrow.global_transform = spawn_point.global_transform
+	
+func _on_hotbar_weapon_selected(slot: InventorySlot) -> void:
+	weapon.attacking.emit(false)
+	weapon.stop()
+	weapon.animation = slot.weapon_animation
+	weapon.frame = 0
+	weapon.damage = slot.weapon_damage
+	ranged_attack = slot.weapon_animation == "bow"
+	

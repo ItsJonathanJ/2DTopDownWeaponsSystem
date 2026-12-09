@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://c5kad316tjsih"]
 
 [ext_resource type="Script" uid="uid://ca6slkptyyavx" path="res://scripts/characters/player/player.gd" id="1_3li8b"]
+[ext_resource type="PackedScene" uid="uid://cque6otfbkvse" path="res://scenes/arrow.tscn" id="2_tuyoq"]
 [ext_resource type="Script" uid="uid://lhjbf7j3xihf" path="res://scripts/characters/player/hurtbox.gd" id="3_3li8b"]
+[ext_resource type="Texture2D" uid="uid://751hq4xnx6t0" path="res://assets/weapon_spritesheet_01.png" id="7_fjrip"]
 [ext_resource type="Script" uid="uid://ptghcmbgl2m5" path="res://scripts/weapons.gd" id="39_j2b1d"]
 [ext_resource type="Script" uid="uid://bnh1gylsnfhag" path="res://scripts/characters/enemy/hitbox.gd" id="40_cs1tg"]
 [ext_resource type="Texture2D" uid="uid://etk32di6yg16" path="res://assets/spritesheet_01.png" id="41_2dvfe"]
@@ -864,8 +866,115 @@ radius = 8.0
 radius = 8.0
 height = 26.666668
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs1tg"]
-size = Vector2(2.7678776, 14.410356)
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(128, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(256, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_djvso"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}],
+"loop": 0,
+"name": &"bow",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ej7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oprun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ls1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}],
+"loop": 0,
+"name": &"longsword",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfm1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fulsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}],
+"loop": 0,
+"name": &"sword",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smehm"]
+radius = 0.38708138
+height = 4.8875704
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fjrip"]
+radius = 0.47049594
+height = 3.3836446
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=727319855 groups=["player"]]
 scale = Vector2(1.2, 1.2)
@@ -873,10 +982,12 @@ collision_layer = 2
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_3li8b")
+Bullet = ExtResource("2_tuyoq")
+ranged_attack = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1418926218 groups=["player"]]
-position = Vector2(0, 1.9868214e-07)
-scale = Vector2(1.0000001, 1.0000001)
+position = Vector2(-4.166668, -2.5)
+scale = Vector2(0.4348959, 0.4348959)
 sprite_frames = SubResource("SpriteFrames_giy8y")
 animation = &"run_e"
 
@@ -896,28 +1007,43 @@ position = Vector2(-2.6666667, -2.6666667)
 scale = Vector2(1.2, 1.2)
 shape = SubResource("CapsuleShape2D_djvso")
 
-[node name="WeaponSprite" type="Sprite2D" parent="." unique_id=2042862660 groups=["player"]]
-scale = Vector2(1.2, 1.2)
-script = ExtResource("39_j2b1d")
-
-[node name="WeaponHitbox" type="Area2D" parent="WeaponSprite" unique_id=2145531130]
-position = Vector2(-9.027778, -1.3888891)
-rotation = -1.5819741
-scale = Vector2(9.257305, 5.754021)
-collision_mask = 2
-script = ExtResource("40_cs1tg")
-damage = 25
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponSprite/WeaponHitbox" unique_id=589020990]
-position = Vector2(0.012124002, 9.0524235)
-rotation = -0.00020877458
-scale = Vector2(1.2, 1.2)
-shape = SubResource("RectangleShape2D_cs1tg")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=328410020]
 scale = Vector2(1.2, 1.2)
 zoom = Vector2(2.5, 2.5)
 
+[node name="WeaponSprite" type="AnimatedSprite2D" parent="." unique_id=475477657]
+position = Vector2(16.666666, -3.333333)
+scale = Vector2(0.2825521, 0.2825521)
+sprite_frames = SubResource("SpriteFrames_djvso")
+animation = &"longsword"
+script = ExtResource("39_j2b1d")
+
+[node name="WeaponHitbox" type="Area2D" parent="WeaponSprite" unique_id=2145531130]
+position = Vector2(-97.32718, 5.898616)
+rotation = -1.5819741
+scale = Vector2(39.315823, 24.437355)
+collision_mask = 2
+script = ExtResource("40_cs1tg")
+damage = 25
+
+[node name="Longsword" type="CollisionShape2D" parent="WeaponSprite/WeaponHitbox" unique_id=589020990]
+position = Vector2(-0.10352005, 4.1018043)
+rotation = 2.773353
+scale = Vector2(1.2, 1.2)
+shape = SubResource("CapsuleShape2D_smehm")
+
+[node name="Sword" type="CollisionShape2D" parent="WeaponSprite/WeaponHitbox" unique_id=1961144565]
+position = Vector2(-0.03437832, 4.9479218)
+rotation = 6.2627125
+scale = Vector2(1, 1.0000001)
+shape = SubResource("CapsuleShape2D_fjrip")
+
+[node name="SpawnPoint" type="Marker2D" parent="WeaponSprite/WeaponHitbox" unique_id=769950207]
+position = Vector2(0.19652462, 4.1072016)
+rotation = 1.5777442
+scale = Vector2(0.14482072, 0.09002794)
+skew = 0.011034131
+gizmo_extents = 0.0
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
-[connection signal="area_entered" from="WeaponSprite/WeaponHitbox" to="WeaponSprite" method="_on_weapon_hitbox_area_entered"]
 [connection signal="body_entered" from="WeaponSprite/WeaponHitbox" to="WeaponSprite/WeaponHitbox" method="_on_body_entered"]

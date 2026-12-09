@@ -17,6 +17,10 @@ config/features=PackedStringArray("4.7")
 
 GameManager="*uid://1cmto04lt8qk"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [dotnet]
 
 project/assembly_name="UnnamedProject"

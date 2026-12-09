@@ -26,6 +26,7 @@ func _setup_iframe_timer() -> void:
 	
 func _on_area_entered(incoming_area: Area2D) -> void:
 # Ignore all incoming attacks if we are currently invincible
+	print("Hurtbox detected: ", incoming_area.name, " | is Hitbox: ", incoming_area is Hitbox)
 	if is_invincible:
 		return
 	if incoming_area is Hitbox:
